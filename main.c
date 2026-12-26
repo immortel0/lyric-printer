@@ -1,7 +1,29 @@
 #include<stdio.h>
-#include<string.h>
-#include<stdlib.h>
+#include <sys/types.h>
+// #include<string.h>
+// #include<stdlib.h>
+
+
+
+#if defined(_WIN32)
 #include<windows.h>
+
+void this_sleep(int milliSecond){
+    Sleep(milliSecond);
+}
+
+#elif defined(__linux__)
+#include<unistd.h>
+void this_sleep(int milliSecond){
+    usleep(milliSecond * 1000);
+}
+
+#else   
+    #error "Unsupported OS"
+
+#endif
+
+
 
 //def_colour start
 // #define RED "\033[31m"
@@ -26,7 +48,7 @@ const char DELIMITERS[] = {' ', ':', '.', '(', ')'};
 
 // void synth(const char* text){
 //     size_t pos = 0;
-    
+
 //     char word_buf[100] = "\0";
 //     size_t word_pos = 0;
 
@@ -34,7 +56,7 @@ const char DELIMITERS[] = {' ', ':', '.', '(', ')'};
 //         word_buf[word_pos] = text[pos];
 //         word_buf[word_pos + 1] = '\0';
 
-//         if(text[])        
+//         if(text[])
 //         printf("%s\n", word_buf);
 
 //         word_pos++;
@@ -53,13 +75,13 @@ void scroll(const char* text, const char* FILE_PATH){
         fprintf(out, "%c", text[i]);
         fflush(out);
         fclose(out);
-        
+
         printf("%c", text[i]);
         fflush(stdout);
-        Sleep(60);
+        this_sleep(60);
         i++;
     }
-    
+
 }
 
 void readFile(char* FILE_PATH){
@@ -76,7 +98,7 @@ void readFile(char* FILE_PATH){
 
     while(fgets(line, sizeof(line), fp) != NULL){
         scroll(line, OUTPUT_FILE);
-        Sleep(1500);
+        this_sleep(1500);
     }
 
     fclose(fp);
